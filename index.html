@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="MediterHost — Gestión integral de apartamentos turísticos en la Costa de Almería. Maximiza tus ingresos sin esfuerzo." />
+  <title>MediterHost | Gestión de Apartamentos Turísticos en Costa de Almería</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ====== NAVBAR ====== -->
+  <div class="nav-overlay" id="navOverlay"></div>
+  <nav class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#inicio" class="nav-logo">
+        <span class="logo-icon">
+          <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="16" cy="16" r="16" fill="#00B4D8"/>
+            <path d="M8 20 Q16 10 24 20" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+            <path d="M6 22 Q16 12 26 22" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+            <rect x="13" y="18" width="6" height="7" rx="1" fill="white"/>
+            <rect x="14.5" y="14" width="3" height="3" rx="0.5" fill="white"/>
+          </svg>
+        </span>
+        <span class="logo-text">MediterHost</span>
+      </a>
+      <button class="nav-toggle" id="navToggle" aria-label="Abrir menú" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#inicio" class="nav-link">Inicio</a></li>
+        <li><a href="#calculadora" class="nav-link">Calculadora</a></li>
+        <li><a href="#servicios" class="nav-link">Servicios</a></li>
+        <li><a href="#como-funciona" class="nav-link">Cómo funciona</a></li>
+        <li><a href="#contacto" class="nav-link nav-cta">Contactar</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ====== HERO ====== -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg"></div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-badge fade-in">🌊 Costa de Almería · Vera Playa · Mojácar · Garrucha</div>
+      <h1 class="hero-title fade-in">
+        Tu apartamento en la<br/>
+        <span class="gradient-text">Costa de Almería</span>,<br/>
+        gestionado por expertos
+      </h1>
+      <p class="hero-subtitle fade-in">
+        Convierte tu propiedad en una fuente de ingresos pasivos. Nosotros nos ocupamos de todo — tú solo cobras.
+      </p>
+      <div class="hero-ctas fade-in">
+        <a href="#calculadora" class="btn btn-primary btn-lg">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="18" rx="2"/><line x1="8" y1="9" x2="16" y2="9"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          Calcula tus ingresos
+        </a>
+        <a href="#contacto" class="btn btn-outline btn-lg">Hablar con un experto</a>
+      </div>
+      <div class="hero-stats" id="heroStats">
+        <div class="stat-card">
+          <span class="stat-number" data-target="87">0</span><span class="stat-unit">%</span>
+          <span class="stat-label">Ocupación media</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <span class="stat-prefix">hasta +</span><span class="stat-number" data-target="40">0</span><span class="stat-unit">%</span>
+          <span class="stat-label">Más ingresos</span>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat-card">
+          <span class="stat-number" data-target="100">0</span><span class="stat-unit">%</span>
+          <span class="stat-label">Sin esfuerzo</span>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll-indicator">
+      <div class="scroll-arrow"></div>
+    </div>
+  </section>
+
+  <!-- ====== CALCULADORA ====== -->
+  <section class="section calc-section" id="calculadora">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Calculadora de ingresos</span>
+        <h2 class="section-title">¿Cuánto puedes ganar?</h2>
+        <p class="section-subtitle">Introduce los datos de tu apartamento y descubre tu potencial de ingresos con gestión profesional.</p>
+      </div>
+      <div class="calc-wrapper reveal">
+        <div class="calc-inputs">
+          <div class="input-group">
+            <label for="numHabitaciones">Número de habitaciones</label>
+            <div class="input-row">
+              <button class="qty-btn" id="minusBtn" aria-label="Reducir">−</button>
+              <input type="number" id="numHabitaciones" min="1" max="6" value="2" readonly />
+              <button class="qty-btn" id="plusBtn" aria-label="Aumentar">+</button>
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="zona">Zona</label>
+            <select id="zona">
+              <option value="vera">Vera Playa</option>
+              <option value="mojacar">Mojácar</option>
+              <option value="garrucha">Garrucha</option>
+              <option value="carboneras">Carboneras</option>
+              <option value="aguadulce">Aguadulce</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="temporada">Temporada principal</label>
+            <select id="temporada">
+              <option value="todo">Todo el año</option>
+              <option value="alta">Solo temporada alta</option>
+              <option value="media">Temporada media-alta</option>
+            </select>
+          </div>
+        </div>
+        <div class="calc-result" id="calcResult">
+          <div class="result-header">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+            Tu estimación de ingresos
+          </div>
+          <div class="result-compare">
+            <div class="result-col result-col--bad">
+              <span class="result-col-label">Sin gestión profesional</span>
+              <span class="result-monthly" id="sinMensual">—</span>
+              <span class="result-monthly-label">/ mes estimado</span>
+              <span class="result-annual" id="sinAnual">—</span>
+              <span class="result-annual-label">/ año estimado</span>
+            </div>
+            <div class="result-vs">VS</div>
+            <div class="result-col result-col--good">
+              <span class="result-col-label">Con MediterHost</span>
+              <span class="result-monthly" id="conMensual">—</span>
+              <span class="result-monthly-label">/ mes estimado</span>
+              <span class="result-annual" id="conAnual">—</span>
+              <span class="result-annual-label">/ año estimado</span>
+              <span class="result-badge" id="resultBadge">+0% más</span>
+            </div>
+          </div>
+          <p class="result-disclaimer">*Estimación orientativa basada en datos de mercado de la zona. Los resultados reales pueden variar.</p>
+          <a href="#contacto" class="btn btn-primary btn-block">Quiero una valoración gratuita personalizada</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== SERVICIOS 360° ====== -->
+  <section class="section services-section" id="servicios">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Gestión integral</span>
+        <h2 class="section-title">Servicios 360°</h2>
+        <p class="section-subtitle">Nos ocupamos de cada detalle para que tu apartamento rinda al máximo sin que muevas un dedo.</p>
+      </div>
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon service-icon--blue">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+          </div>
+          <h3 class="service-title">Gestión de Anuncios</h3>
+          <p class="service-desc">Publicamos y optimizamos tu apartamento en todas las plataformas líderes del mercado.</p>
+          <ul class="service-list">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Airbnb, Booking, Vrbo y más
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Fotografía profesional incluida
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Precios dinámicos con IA
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Textos y traducciones multiidioma
+            </li>
+          </ul>
+        </div>
+        <div class="service-card service-card--featured reveal">
+          <div class="service-badge">Más popular</div>
+          <div class="service-icon service-icon--white">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          </div>
+          <h3 class="service-title">Gestión de la Propiedad</h3>
+          <p class="service-desc">Tu apartamento siempre impecable y a punto. Nos encargamos de toda la operativa.</p>
+          <ul class="service-list">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Limpieza profesional certificada
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Check-in / check-out flexible
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Mantenimiento preventivo
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.8)" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Reposición de suministros
+            </li>
+          </ul>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon service-icon--teal">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          </div>
+          <h3 class="service-title">Gestión de Huéspedes</h3>
+          <p class="service-desc">Experiencia premium para cada huésped, desde la reserva hasta la valoración final.</p>
+          <ul class="service-list">
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Verificación de huéspedes
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Atención 24/7 multicanal
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Gestión de valoraciones
+            </li>
+            <li>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg>
+              Reputación online activa
+            </li>
+          </ul>
+        </div>
+      </div>
+      <div class="services-note reveal">
+        <div class="note-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        </div>
+        <p>Gestionamos nuestro propio apartamento en <strong>Vera Playa</strong> (primera línea, terraza panorámica, piscina y parking) en <a href="https://seavera.eu" target="_blank" rel="noopener">seavera.eu</a> — conocemos el negocio desde dentro.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== POR QUÉ MEDITERHOST ====== -->
+  <section class="section why-section" id="por-que">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Ventajas reales</span>
+        <h2 class="section-title">¿Por qué MediterHost?</h2>
+        <p class="section-subtitle">No somos una agencia convencional. Somos propietarios que gestionamos propiedades como si fueran nuestras.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-card reveal">
+          <div class="why-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <h3>Ingresos pasivos reales</h3>
+          <p>Recibes transferencias mensuales con informe detallado. Sin surpresas, sin llamadas de emergencia. Tú disfrutas, nosotros trabajamos.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="1.8"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>
+          </div>
+          <h3>Más rentabilidad garantizada</h3>
+          <p>Nuestros algoritmos de precios dinámicos y nuestra presencia en 8+ plataformas garantizan una ocupación y tarifa muy superiores a la media.</p>
+        </div>
+        <div class="why-card reveal">
+          <div class="why-icon">
+            <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3>Gestión integral sin preocupaciones</h3>
+          <p>Desde el primer anuncio hasta la última valoración. Licencia turística, seguros, fiscalidad y cumplimiento legal: lo gestionamos todo.</p>
+        </div>
+      </div>
+
+      <!-- COMPARISON TABLE -->
+      <div class="compare-wrapper reveal">
+        <h3 class="compare-title">Resultados reales: gestión tradicional vs. MediterHost</h3>
+        <span class="compare-scroll-hint">← Desliza para ver la comparativa →</span>
+        <div class="compare-scroll-area">
+        <div class="compare-table">
+          <div class="compare-header">
+            <div class="compare-metric">Indicador</div>
+            <div class="compare-col compare-col--bad">
+              <span>Sin gestión profesional</span>
+            </div>
+            <div class="compare-col compare-col--good">
+              <span>Con MediterHost</span>
+              <span class="compare-badge">Recomendado</span>
+            </div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-metric">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Ocupación anual
+            </div>
+            <div class="compare-col compare-col--bad"><span class="compare-value">~65%</span></div>
+            <div class="compare-col compare-col--good"><span class="compare-value compare-value--highlight">~87%</span></div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-metric">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              Precio medio/noche
+            </div>
+            <div class="compare-col compare-col--bad"><span class="compare-value">95 €</span></div>
+            <div class="compare-col compare-col--good"><span class="compare-value compare-value--highlight">130 €</span></div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-metric">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/></svg>
+              Facturación anual est.
+            </div>
+            <div class="compare-col compare-col--bad"><span class="compare-value">22.500 €</span></div>
+            <div class="compare-col compare-col--good"><span class="compare-value compare-value--highlight">41.300 €</span></div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-metric">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              Atención a huéspedes
+            </div>
+            <div class="compare-col compare-col--bad"><span class="compare-value">Tú mismo</span></div>
+            <div class="compare-col compare-col--good"><span class="compare-value compare-value--highlight">Nosotros 24/7</span></div>
+          </div>
+          <div class="compare-row">
+            <div class="compare-metric">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              Valoraciones online
+            </div>
+            <div class="compare-col compare-col--bad"><span class="compare-value">4.1 / 5 ★</span></div>
+            <div class="compare-col compare-col--good"><span class="compare-value compare-value--highlight">4.9 / 5 ★</span></div>
+          </div>
+        </div>
+        </div><!-- /.compare-scroll-area -->
+        <div class="compare-cta">
+          <a href="#contacto" class="btn btn-primary">Quiero ganar más con mi apartamento</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CÓMO FUNCIONA ====== -->
+  <section class="section steps-section" id="como-funciona">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Proceso</span>
+        <h2 class="section-title">Cómo funciona</h2>
+        <p class="section-subtitle">Tres pasos sencillos para transformar tu apartamento en una fuente de ingresos pasivos.</p>
+      </div>
+      <div class="steps-wrapper">
+        <div class="steps-line"></div>
+        <div class="step reveal">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.39a2 2 0 0 1 2-2.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            </div>
+            <h3>Agenda una llamada gratuita</h3>
+            <p>Analizamos tu propiedad sin ningún compromiso. En 30 minutos te decimos exactamente cuánto puede generar tu apartamento y cómo podemos ayudarte.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            </div>
+            <h3>Preparamos tu apartamento</h3>
+            <p>Realizamos la sesión fotográfica profesional, creamos y optimizamos los anuncios en todas las plataformas, configuramos los precios dinámicos y gestionamos toda la documentación.</p>
+          </div>
+        </div>
+        <div class="step reveal">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <div class="step-icon">
+              <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+            </div>
+            <h3>Empieza a ganar</h3>
+            <p>Recibes transferencias mensuales con informe detallado de ocupación, ingresos y valoraciones. Tú disfrutas de la vida, nosotros gestionamos tu inversión.</p>
+          </div>
+        </div>
+      </div>
+      <div class="steps-cta reveal">
+        <a href="#contacto" class="btn btn-primary btn-lg">Empezar ahora — es gratis</a>
+        <p class="steps-cta-note">Sin compromiso · Sin permanencia · 100% transparente</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== TESTIMONIOS ====== -->
+  <section class="section testimonials-section" id="testimonios">
+    <div class="container">
+      <div class="section-header reveal">
+        <span class="section-tag">Opiniones</span>
+        <h2 class="section-title">Lo que dicen nuestros propietarios</h2>
+        <p class="section-subtitle">Propietarios reales de la Costa de Almería que han confiado en MediterHost.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFB800" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFB800" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFB800" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFB800" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFB800" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <blockquote class="testimonial-text">
+            "Tenía el apartamento de Vera Playa alquilado de forma particular y ganaba unos 900€ al mes en temporada alta. Con MediterHost pasé a 1.800€ mensuales de media anual. La diferencia es brutal y yo no hago absolutamente nada."
+          </blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar">MG</div>
+            <div class="author-info">
+              <strong>Manuel García</strong>
+              <span>Propietario en Vera Playa · 2 habitaciones</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFB800" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFB800" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFB800" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFB800" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFB800" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <blockquote class="testimonial-text">
+            "Vivo en Madrid y tenía mi apartamento en Mojácar cerrado la mayor parte del año porque no podía gestionarlo desde lejos. MediterHost lo transformó en mi segunda fuente de ingresos. Profesionales de verdad."
+          </blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar">CF</div>
+            <div class="author-info">
+              <strong>Carmen Fernández</strong>
+              <span>Propietaria en Mojácar · 3 habitaciones</span>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFB800" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFB800" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFB800" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFB800" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="#FFB800" stroke="none"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          </div>
+          <blockquote class="testimonial-text">
+            "Lo mejor fue la transparencia desde el primer día. Me explicaron todo, me dieron acceso al panel de reservas y me mandan informe mensual. Mi apartamento de Garrucha lleva 94% de ocupación este año. Increíble."
+          </blockquote>
+          <div class="testimonial-author">
+            <div class="author-avatar">JL</div>
+            <div class="author-info">
+              <strong>José Luis Martínez</strong>
+              <span>Propietario en Garrucha · 2 habitaciones</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== CONTACTO ====== -->
+  <section class="section contact-section" id="contacto">
+    <div class="container">
+      <div class="contact-wrapper">
+        <div class="contact-info reveal">
+          <span class="section-tag">Contacto gratuito</span>
+          <h2 class="section-title">Solicita tu valoración gratuita</h2>
+          <p class="contact-desc">Sin compromiso y sin coste. En menos de 24h te contactamos con un análisis personalizado de tu propiedad.</p>
+          <div class="contact-features">
+            <div class="contact-feature">
+              <div class="cf-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Análisis personalizado sin coste
+            </div>
+            <div class="contact-feature">
+              <div class="cf-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Respuesta en menos de 24 horas
+            </div>
+            <div class="contact-feature">
+              <div class="cf-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Sin permanencia ni letra pequeña
+            </div>
+            <div class="contact-feature">
+              <div class="cf-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>
+              </div>
+              Expertos locales de la Costa de Almería
+            </div>
+          </div>
+          <div class="contact-direct">
+            <a href="https://wa.me/34600000000" class="contact-direct-link" target="_blank" rel="noopener">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+              Escríbenos por WhatsApp
+            </a>
+            <a href="mailto:info@mediterhost.es" class="contact-direct-link">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              info@mediterhost.es
+            </a>
+          </div>
+        </div>
+        <div class="contact-form-wrapper reveal">
+          <form class="contact-form" id="contactForm" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="nombre">Nombre *</label>
+                <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required />
+                <span class="form-error" id="error-nombre"></span>
+              </div>
+              <div class="form-group">
+                <label for="telefono">Teléfono *</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="+34 600 000 000" required />
+                <span class="form-error" id="error-telefono"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="email">Email *</label>
+              <input type="email" id="email" name="email" placeholder="tu@email.com" required />
+              <span class="form-error" id="error-email"></span>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label for="ubicacion">Ubicación del apartamento *</label>
+                <select id="ubicacion" name="ubicacion" required>
+                  <option value="">Selecciona zona...</option>
+                  <option>Vera Playa</option>
+                  <option>Mojácar</option>
+                  <option>Garrucha</option>
+                  <option>Carboneras</option>
+                  <option>Aguadulce</option>
+                  <option>Roquetas de Mar</option>
+                  <option>Otra zona</option>
+                </select>
+                <span class="form-error" id="error-ubicacion"></span>
+              </div>
+              <div class="form-group">
+                <label for="habitaciones">Número de habitaciones *</label>
+                <select id="habitaciones" name="habitaciones" required>
+                  <option value="">Selecciona...</option>
+                  <option>Estudio / 0</option>
+                  <option>1 habitación</option>
+                  <option>2 habitaciones</option>
+                  <option>3 habitaciones</option>
+                  <option>4 habitaciones</option>
+                  <option>5 o más</option>
+                </select>
+                <span class="form-error" id="error-habitaciones"></span>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="mensaje">Mensaje (opcional)</label>
+              <textarea id="mensaje" name="mensaje" rows="3" placeholder="Cuéntanos algo sobre tu apartamento..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary btn-block btn-submit" id="submitBtn">
+              <span class="btn-text">Quiero una valoración gratuita</span>
+              <span class="btn-loading" style="display:none;">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="spin"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>
+                Enviando...
+              </span>
+            </button>
+            <p class="form-legal">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+              Tus datos están seguros y no serán cedidos a terceros. <a href="#privacidad">Política de privacidad</a>
+            </p>
+          </form>
+          <div class="form-success" id="formSuccess" style="display:none;">
+            <div class="success-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#00B4D8" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="20 6 9 17 4 12"/></svg>
+            </div>
+            <h3>¡Mensaje enviado!</h3>
+            <p>Te contactaremos en menos de 24 horas con tu análisis personalizado. Gracias por confiar en MediterHost.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== FOOTER ====== -->
+  <footer class="footer" id="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-brand">
+          <a href="#inicio" class="nav-logo">
+            <span class="logo-icon">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none"><circle cx="16" cy="16" r="16" fill="#00B4D8"/><path d="M8 20 Q16 10 24 20" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="M6 22 Q16 12 26 22" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/><rect x="13" y="18" width="6" height="7" rx="1" fill="white"/><rect x="14.5" y="14" width="3" height="3" rx="0.5" fill="white"/></svg>
+            </span>
+            <span class="logo-text">MediterHost</span>
+          </a>
+          <p class="footer-tagline">Gestión integral de apartamentos turísticos en la Costa de Almería.</p>
+          <div class="footer-social">
+            <a href="#" aria-label="Instagram" class="social-link">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+            </a>
+            <a href="https://wa.me/34600000000" aria-label="WhatsApp" class="social-link" target="_blank" rel="noopener">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+            </a>
+          </div>
+        </div>
+        <div class="footer-links-group">
+          <h4>Navegación</h4>
+          <ul>
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#como-funciona">Cómo funciona</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4>Legal</h4>
+          <ul>
+            <li><a href="#privacidad">Política de privacidad</a></li>
+            <li><a href="#cookies">Política de cookies</a></li>
+            <li><a href="#aviso-legal">Aviso legal</a></li>
+          </ul>
+        </div>
+        <div class="footer-links-group">
+          <h4>Contacto</h4>
+          <ul>
+            <li><a href="mailto:info@mediterhost.es">info@mediterhost.es</a></li>
+            <li><a href="tel:+34600000000">+34 600 000 000</a></li>
+            <li><span>Vera Playa, Almería</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 MediterHost · Todos los derechos reservados · Costa de Almería</p>
+        <p>Diseñado con ♥ para propietarios de la Costa</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ====== WHATSAPP FLOATING BUTTON ====== -->
+  <a href="https://wa.me/34600000000?text=Hola%2C%20me%20interesa%20información%20sobre%20la%20gestión%20de%20mi%20apartamento"
+     class="whatsapp-fab"
+     target="_blank"
+     rel="noopener"
+     aria-label="Contactar por WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span class="whatsapp-tooltip">¿Hablamos?</span>
+  </a>
+
+  <script src="script.js"></script>
+</body>
+</html>
