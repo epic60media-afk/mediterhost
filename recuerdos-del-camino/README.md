@@ -32,19 +32,24 @@ Web app (instalable en el móvil) para peregrinos del Camino Francés entre **Sa
 
 Necesitas: el Mac mini con macOS, conexión a Internet y tu contraseña del Mac. Tarda unos 15 minutos.
 
-**Paso 1 · Descarga el proyecto.** Abre la app **Terminal** (Aplicaciones › Utilidades › Terminal), copia esta línea, pégala y pulsa Intro:
+**Paso 1 · Descarga el proyecto** (elige una opción):
+
+- **Opción A · ZIP (la más sencilla):** descarga `recuerdos-del-camino.zip` en la carpeta **Descargas** y haz doble clic para descomprimirlo. Tendrás la carpeta `Descargas/recuerdos-del-camino`.
+- **Opción B · Git:** abre **Terminal** (Aplicaciones › Utilidades › Terminal), pega esta línea y pulsa Intro:
+
+  ```bash
+  git clone -b claude/recuerdos-del-camino-mvp-wf4s6i https://github.com/epic60media-afk/mediterhost.git ~/Downloads/recuerdos-codigo
+  ```
+
+  > Si te pide instalar las «herramientas de línea de comandos», acepta, espera a que acaben y repite la línea.
+
+**Paso 2 · Ejecuta el instalador.** Abre **Terminal** y pega la línea que corresponda (en Terminal, la carpeta Descargas se llama `~/Downloads`):
 
 ```bash
-git clone -b claude/recuerdos-del-camino-mvp-wf4s6i https://github.com/epic60media-afk/mediterhost.git ~/Descargas/recuerdos-codigo
-```
-
-> Si te pide instalar las «herramientas de línea de comandos», acepta, espera a que acaben y repite la línea.
-> Si el repositorio es privado y te pide usuario, también puedes descargarlo como ZIP desde GitHub (botón verde **Code › Download ZIP**, con la rama `claude/recuerdos-del-camino-mvp-wf4s6i` seleccionada) y descomprimirlo en Descargas.
-
-**Paso 2 · Ejecuta el instalador.** En Terminal:
-
-```bash
-bash ~/Descargas/recuerdos-codigo/recuerdos-del-camino/instalar.command
+# Opción A (ZIP):
+bash ~/Downloads/recuerdos-del-camino/instalar.command
+# Opción B (Git):
+bash ~/Downloads/recuerdos-codigo/recuerdos-del-camino/instalar.command
 ```
 
 El instalador, paso a paso:
