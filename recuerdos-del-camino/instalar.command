@@ -65,8 +65,9 @@ mkdir -p logs data backups
 chmod +x ./*.command scripts/mac/*.sh 2>/dev/null
 
 # Historial local de versiones (opcional, si hay git)
-if command -v git >/dev/null 2>&1; then
-  [ -d .git ] || git init -q
+# (si la carpeta ya es un clon de git, se respeta tal cual y no se crea otro historial dentro)
+if command -v git >/dev/null 2>&1 && ! git rev-parse --is-inside-work-tree >/dev/null 2>&1; then
+  git init -q
   git add -A >/dev/null 2>&1 && git -c user.name="Recuerdos del Camino" -c user.email="local@localhost" \
     commit -q -m "Instalación $(date '+%Y-%m-%d %H:%M')" >/dev/null 2>&1 && ok "Versión guardada en el historial local (git)"
 fi
