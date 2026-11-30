@@ -15,7 +15,13 @@ const sha256 = (s: string) => crypto.createHash("sha256").update(s).digest("hex"
 
 /** Cookies are `secure` whenever the request reached us over HTTPS (e.g. the public tunnel). */
 export async function isSecureRequest(): Promise<boolean> {
+  const forced = (process.env.COOKIE_SECURE ?? "auto").toLowerCase();
+  if (forced === "true") return true;
+  if (forced === "false") return false;
   const h = await headers();
+  // Requests arriving through the HTTPS tunnel (Tailscale Funnel) are always HTTPS.
+  if (h.get("tailscale-funnel-request")) return true;
+  // The tunnel's proxy sets X-Forwarded-Proto: https (Next.js fills it with "http" otherwise).
   const proto = h.get("x-forwarded-proto");
   if (proto) return proto.split(",")[0].trim() === "https";
   const host = (h.get("host") ?? "").split(":")[0];
