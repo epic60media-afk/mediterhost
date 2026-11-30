@@ -25,6 +25,13 @@ const dateOrNull = (fd: FormData, k: string) => {
   return Number.isFinite(t) ? t : null;
 };
 
+/** Copy of a row without the given keys (used when duplicating). */
+function omit<T extends object, K extends keyof T>(row: T, ...keys: K[]): Omit<T, K> {
+  const copy = { ...row };
+  for (const k of keys) delete copy[k];
+  return copy;
+}
+
 function touch(memoryId: number) {
   getDb().update(schema.memories).set({ updatedAt: Date.now() }).where(eq(schema.memories.id, memoryId)).run();
   revalidatePath("/", "layout");
@@ -56,7 +63,7 @@ export async function duplicateMemoryAction(fd: FormData) {
     const nextNumber = (db.select({ n: max(schema.memories.number) }).from(schema.memories).get()?.n ?? 0) + 1;
     let slug = `${m.slug}-copia`;
     for (let i = 2; db.select().from(schema.memories).where(eq(schema.memories.slug, slug)).get(); i++) slug = `${m.slug}-copia-${i}`;
-    const { id: _omit, createdAt: _c, updatedAt: _u, ...rest } = m;
+    const rest = omit(m, "id", "createdAt", "updatedAt");
     newId = Number(
       db.insert(schema.memories).values({ ...rest, slug, number: nextNumber, status: "inactive", isMain: false }).run().lastInsertRowid,
     );
@@ -64,18 +71,17 @@ export async function duplicateMemoryAction(fd: FormData) {
       db.insert(schema.memoryTranslations).values({ ...tr, memoryId: newId, title: `${tr.title} (2)` }).run();
     }
     for (const ms of db.select().from(schema.milestones).where(eq(schema.milestones.memoryId, id)).all()) {
-      const { id: msId, createdAt: _a, updatedAt: _b, ...msRest } = ms;
+      const msId = ms.id;
+      const msRest = omit(ms, "id", "createdAt", "updatedAt");
       const newMs = Number(
         db.insert(schema.milestones).values({ ...msRest, slug: `${ms.slug}-${slug}`, memoryId: newId, status: "inactive" }).run().lastInsertRowid,
       );
       for (const p of db.select().from(schema.milestonePoints).where(eq(schema.milestonePoints.milestoneId, msId)).all()) {
-        const { id: _p, ...pRest } = p;
-        db.insert(schema.milestonePoints).values({ ...pRest, milestoneId: newMs }).run();
+        db.insert(schema.milestonePoints).values({ ...omit(p, "id"), milestoneId: newMs }).run();
       }
     }
     for (const ph of db.select().from(schema.photos).where(eq(schema.photos.memoryId, id)).all()) {
-      const { id: _ph, ...phRest } = ph;
-      db.insert(schema.photos).values({ ...phRest, memoryId: newId, seedKey: null }).run();
+      db.insert(schema.photos).values({ ...omit(ph, "id"), memoryId: newId, seedKey: null }).run();
     }
   });
   revalidatePath("/admin/recuerdos");

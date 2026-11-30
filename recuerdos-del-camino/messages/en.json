@@ -130,7 +130,8 @@
       "retry": "Try again"
     },
     "share": "Share this keepsake",
-    "openDetails": "Open {title}"
+    "openDetails": "Open {title}",
+    "unlockedOn": "Unlocked on {date}"
   },
   "collect": {
     "button": "Collect keepsake in {place}",

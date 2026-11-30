@@ -105,12 +105,14 @@ export default async function AlbumPage() {
               <dd className="text-[11px] font-bold uppercase text-white/70">{t("album.journeyDaysUnit", { days: j.days ?? 1 })}</dd>
             </div>
           </dl>
-          {stamp && (
-            <div className="stamp-in pointer-events-none mt-6 inline-block -rotate-12 rounded-xl border-4 border-sun px-4 py-2 font-display text-lg font-extrabold uppercase tracking-wide text-sun sm:absolute sm:right-8 sm:top-8 sm:mt-0" data-testid="journey-stamp">
-              {stamp}
-            </div>
-          )}
-          <p className="mt-5 font-display text-lg font-bold text-sun">{t("album.buenCamino")}</p>
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4">
+            <p className="font-display text-lg font-bold text-sun">{t("album.buenCamino")}</p>
+            {stamp && (
+              <div className="stamp-in pointer-events-none mr-2 rounded-xl border-4 border-sun px-3 py-1.5 font-display text-base font-extrabold uppercase tracking-wide text-sun sm:text-lg" data-testid="journey-stamp">
+                {stamp}
+              </div>
+            )}
+          </div>
         </section>
       )}
 
@@ -156,7 +158,11 @@ export default async function AlbumPage() {
             rarity: m.rarity,
             category: m.category,
             owned: m.owned,
-            collectedLabel: m.collectedAt ? t("memory.collectedOn", { place: m.placeName, date: fmtDate(m.collectedAt) }) : null,
+            collectedLabel: m.collectedAt
+              ? m.isBonus
+                ? t("memory.unlockedOn", { date: fmtDate(m.collectedAt) })
+                : t("memory.collectedOn", { place: m.placeName, date: fmtDate(m.collectedAt) })
+              : null,
             teaser: m.teaser,
             isDemo: m.collectedIsDemo,
           }))}

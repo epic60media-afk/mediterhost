@@ -30,7 +30,7 @@ export function LanguageSwitcher({ tone = "light" }: { tone?: "light" | "dark" }
                 router.refresh();
               })
             }
-            className={`min-w-9 rounded-full px-2.5 py-1.5 uppercase transition-colors ${
+            className={`min-h-8 min-w-9 rounded-full px-2.5 py-1.5 uppercase transition-colors ${
               active
                 ? "bg-sun text-navy shadow-sm"
                 : tone === "dark"

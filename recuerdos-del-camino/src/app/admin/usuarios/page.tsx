@@ -4,6 +4,10 @@ import { getDb, schema } from "@/db";
 import { requireAdmin } from "@/lib/auth/session";
 import { CreateUserForm, UserRow } from "@/components/admin/UsersAdmin";
 
+function isLocked(lockedUntil: number | null): boolean {
+  return !!lockedUntil && lockedUntil > Date.now();
+}
+
 export default async function AdminUsers() {
   const me = await requireAdmin();
   const t = await getTranslations("admin.users");
@@ -19,7 +23,6 @@ export default async function AdminUsers() {
       .all()
       .map((r) => [r.u, r.c]),
   );
-  const now = Date.now();
   return (
     <div className="space-y-5">
       <h1 className="font-display text-2xl font-extrabold">{t("title")}</h1>
@@ -36,7 +39,7 @@ export default async function AdminUsers() {
               canDemo: u.canDemo,
               locale: u.locale,
               active: u.active,
-              locked: !!u.lockedUntil && u.lockedUntil > now,
+              locked: isLocked(u.lockedUntil),
               lastSeen: u.lastSeenAt ? format.dateTime(new Date(u.lastSeenAt), { dateStyle: "short", timeStyle: "short" }) : t("never"),
               collected: counts.get(u.id) ?? 0,
               self: u.id === me.id,

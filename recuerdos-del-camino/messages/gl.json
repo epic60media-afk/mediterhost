@@ -130,7 +130,8 @@
       "retry": "Repetir"
     },
     "share": "Compartir esta lembranza",
-    "openDetails": "Abrir {title}"
+    "openDetails": "Abrir {title}",
+    "unlockedOn": "Desbloqueada o {date}"
   },
   "collect": {
     "button": "Recoller lembranza de {place}",

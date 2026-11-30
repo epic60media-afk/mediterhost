@@ -1,0 +1,354 @@
+[
+  {
+    "key": "mochila-1",
+    "memory": "la-mochila",
+    "file": "mochila-1.webp",
+    "width": 1280,
+    "height": 854,
+    "author": "Vicente Maza Gómez",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:R%C3%BAa_del_Peregrino_-_Km._112_-_Sarria_-_Lugo_-_panoramio.jpg",
+    "caption": {
+      "es": "Rúa do Peregrino a la entrada de Sarria, junto al mojón del km 112",
+      "en": "Rúa do Peregrino as you enter Sarria, by the km 112 marker",
+      "gl": "Rúa do Peregrino á entrada de Sarria, xunto ao marco do km 112"
+    }
+  },
+  {
+    "key": "mochila-2",
+    "memory": "la-mochila",
+    "file": "mochila-2.webp",
+    "width": 1160,
+    "height": 870,
+    "author": "José Antonio Gil Martínez from Vigo, Spain",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Torre_de_Sarria_(6133150221).jpg",
+    "caption": {
+      "es": "Torre de la antigua fortaleza de Sarria",
+      "en": "Tower of Sarria's old fortress",
+      "gl": "Torre da antiga fortaleza de Sarria"
+    }
+  },
+  {
+    "key": "mojon-1",
+    "memory": "mojon-100",
+    "file": "mojon-1.webp",
+    "width": 1040,
+    "height": 692,
+    "author": "Lameiro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portomar%C3%ADn_03-23b,_Gonzar.jpg",
+    "caption": {
+      "es": "Mojón del Camino Francés en Gonzar: aún faltan 85,393 km",
+      "en": "A French Way waymarker in Gonzar: still 85.393 km to go",
+      "gl": "Marco do Camiño Francés en Gonzar: aínda faltan 85,393 km"
+    }
+  },
+  {
+    "key": "puente-1",
+    "memory": "el-puente",
+    "file": "puente-1.webp",
+    "width": 1280,
+    "height": 853,
+    "author": "P.Lameiro",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portomar%C3%ADn_01-67.JPG",
+    "caption": {
+      "es": "Puente de Portomarín sobre el río Miño",
+      "en": "Portomarín bridge over the river Miño",
+      "gl": "Ponte de Portomarín sobre o río Miño"
+    }
+  },
+  {
+    "key": "puente-2",
+    "memory": "el-puente",
+    "file": "puente-2.webp",
+    "width": 1180,
+    "height": 794,
+    "author": "Imaxe cedida polo Arquivo histórico de Sarria. Publish by: MPereiro",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pontes_Portomar%C3%ADn_r%C3%ADo_Mi%C3%B1o.jpg",
+    "caption": {
+      "es": "Los puentes de Portomarín sobre el Miño (imagen de archivo)",
+      "en": "Portomarín's bridges over the Miño (archive image)",
+      "gl": "As pontes de Portomarín sobre o Miño (imaxe de arquivo)"
+    }
+  },
+  {
+    "key": "sannicolas-1",
+    "memory": "san-nicolas",
+    "file": "sannicolas-1.webp",
+    "width": 893,
+    "height": 1280,
+    "author": "Diego Delso",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Iglesia_de_San_Nicol%C3%A1s,_Puertomar%C3%ADn,_Camino_de_Santiago,_Lugo,_Espa%C3%B1a,_2015-09-19,_DD_15-17_HDR.jpg",
+    "caption": {
+      "es": "Iglesia-fortaleza de San Nicolás, en Portomarín",
+      "en": "The fortress-church of San Nicolás in Portomarín",
+      "gl": "Igrexa-fortaleza de San Nicolao, en Portomarín"
+    }
+  },
+  {
+    "key": "sannicolas-2",
+    "memory": "san-nicolas",
+    "file": "sannicolas-2.webp",
+    "width": 1280,
+    "height": 853,
+    "author": "P.Lameiro",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Portomar%C3%ADn_01-35c.JPG",
+    "caption": {
+      "es": "San Nicolás fue trasladada piedra a piedra en 1962",
+      "en": "San Nicolás was moved stone by stone in 1962",
+      "gl": "San Nicolao foi trasladada pedra a pedra en 1962"
+    }
+  },
+  {
+    "key": "castro-1",
+    "memory": "el-castro",
+    "file": "castro-1.webp",
+    "width": 1160,
+    "height": 652,
+    "author": "feelSacra",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:42-Castro_de_Castromaior_%E2%80%94_muralla_e_vivendas_escavadas,_Portomar%C3%ADn_(Lugo).jpg",
+    "caption": {
+      "es": "Muralla y viviendas excavadas del castro de Castromaior",
+      "en": "Wall and excavated dwellings of the Castromaior hillfort",
+      "gl": "Muralla e vivendas escavadas do castro de Castromaior"
+    }
+  },
+  {
+    "key": "flecha-1",
+    "memory": "la-flecha",
+    "file": "flecha-1.webp",
+    "width": 852,
+    "height": 1280,
+    "author": "Lameiro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Palas_de_Rei_02-03b.jpg",
+    "caption": {
+      "es": "Flecha amarilla del Camino en Palas de Rei",
+      "en": "A yellow Camino arrow in Palas de Rei",
+      "gl": "Frecha amarela do Camiño en Palas de Rei"
+    }
+  },
+  {
+    "key": "leboreiro-1",
+    "memory": "leboreiro",
+    "file": "leboreiro-1.webp",
+    "width": 1280,
+    "height": 853,
+    "author": "P.Lameiro",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Melide,_O_Leboreiro_01-02b.JPG",
+    "caption": {
+      "es": "La Virgen del tímpano de Santa María de Leboreiro",
+      "en": "The Virgin on the tympanum of Santa María de Leboreiro",
+      "gl": "A Virxe do tímpano de Santa María do Leboreiro"
+    }
+  },
+  {
+    "key": "leboreiro-2",
+    "memory": "leboreiro",
+    "file": "leboreiro-2.webp",
+    "width": 1280,
+    "height": 960,
+    "author": "José Antonio Gil Martínez",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Igrexa_de_Santa_Mar%C3%ADa_do_Leboreiro,_Melide.jpg",
+    "caption": {
+      "es": "Iglesia de Santa María de Leboreiro",
+      "en": "Church of Santa María de Leboreiro",
+      "gl": "Igrexa de Santa María do Leboreiro"
+    }
+  },
+  {
+    "key": "encuentro-1",
+    "memory": "el-encuentro",
+    "file": "encuentro-1.webp",
+    "width": 1280,
+    "height": 960,
+    "author": "Luis Miguel Bugallo Sánchez (Lmbuga)",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Polbo_%C3%A1_feira._Galiza.jpg",
+    "caption": {
+      "es": "Pulpo á feira",
+      "en": "Pulpo á feira, Galician-style octopus",
+      "gl": "Polbo á feira"
+    }
+  },
+  {
+    "key": "encuentro-2",
+    "memory": "el-encuentro",
+    "file": "encuentro-2.webp",
+    "width": 721,
+    "height": 1280,
+    "author": "Florenciac",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Cruceiro_de_Melide.jpg",
+    "caption": {
+      "es": "Cruceiro de Melide, junto a la capilla de San Roque",
+      "en": "Melide's stone cross, by the chapel of San Roque",
+      "gl": "Cruceiro de Melide, xunto á capela de San Roque"
+    }
+  },
+  {
+    "key": "ribadiso-1",
+    "memory": "ribadiso",
+    "file": "ribadiso-1.webp",
+    "width": 1280,
+    "height": 960,
+    "author": "José Antonio Gil Martínez from Vigo, Spain",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Ponte_de_Ribadiso_da_Baixo.jpg",
+    "caption": {
+      "es": "Puente medieval de Ribadiso sobre el río Iso",
+      "en": "The medieval bridge of Ribadiso over the river Iso",
+      "gl": "Ponte medieval de Ribadiso sobre o río Iso"
+    }
+  },
+  {
+    "key": "sello-1",
+    "memory": "el-sello",
+    "file": "sello-1.webp",
+    "width": 1056,
+    "height": 489,
+    "author": "Lameiro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Credencial_2018,_selos.jpg",
+    "caption": {
+      "es": "Credencial del peregrino con algunos sellos (recorte)",
+      "en": "A pilgrim's credential with some stamps (cropped)",
+      "gl": "Credencial do peregrino con algúns selos (recorte)"
+    }
+  },
+  {
+    "key": "sello-2",
+    "memory": "el-sello",
+    "file": "sello-2.webp",
+    "width": 852,
+    "height": 1280,
+    "author": "Lameiro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Arz%C3%BAa_08-06a.jpg",
+    "caption": {
+      "es": "Homenaje a las queseras de la comarca, en la Praza Maior de Arzúa (escultura de Fernando García Blanco, 1984)",
+      "en": "Tribute to the area's women cheesemakers in Arzúa's Praza Maior (sculpture by Fernando García Blanco, 1984)",
+      "gl": "Homenaxe ás queixeiras da comarca, na Praza Maior de Arzúa (escultura de Fernando García Blanco, 1984)"
+    }
+  },
+  {
+    "key": "ultima-1",
+    "memory": "la-ultima-etapa",
+    "file": "ultima-1.webp",
+    "width": 1040,
+    "height": 780,
+    "author": "José Antonio Gil Martínez from Vigo, Spain",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Camino_(261504693).jpg",
+    "caption": {
+      "es": "Bosque de eucaliptos poco antes de Lavacolla",
+      "en": "Eucalyptus wood shortly before Lavacolla",
+      "gl": "Bosque de eucaliptos pouco antes da Lavacolla"
+    }
+  },
+  {
+    "key": "ultima-2",
+    "memory": "la-ultima-etapa",
+    "file": "ultima-2.webp",
+    "width": 960,
+    "height": 933,
+    "author": "Lameiro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Sabugueira,_A_Lavacolla_01-05b.jpg",
+    "caption": {
+      "es": "Mojón en Sabugueira: solo faltan 10,140 km (recorte)",
+      "en": "Waymarker in Sabugueira: only 10.140 km to go (cropped)",
+      "gl": "Marco en Sabugueira: só faltan 10,140 km (recorte)"
+    }
+  },
+  {
+    "key": "gozo-1",
+    "memory": "monte-do-gozo",
+    "file": "gozo-1.webp",
+    "width": 1280,
+    "height": 960,
+    "author": "José Antonio Gil Martínez from Vigo, Spain",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Monte_do_Gozo_(261505296).jpg",
+    "caption": {
+      "es": "Desde el Monte do Gozo ya se ven las torres de la catedral",
+      "en": "From the Monte do Gozo the cathedral towers come into view",
+      "gl": "Desde o Monte do Gozo xa se ven as torres da catedral"
+    }
+  },
+  {
+    "key": "llegada-1",
+    "memory": "la-llegada",
+    "file": "llegada-1.webp",
+    "width": 1280,
+    "height": 852,
+    "author": "Lameiro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Santiago_24-63b,_peregrinos_no_Obradoiro.jpg",
+    "caption": {
+      "es": "Peregrinos descansando ante la catedral, en el Obradoiro",
+      "en": "Pilgrims resting in front of the cathedral in the Obradoiro",
+      "gl": "Peregrinos descansando ante a catedral, no Obradoiro"
+    }
+  },
+  {
+    "key": "llegada-2",
+    "memory": "la-llegada",
+    "file": "llegada-2.webp",
+    "width": 818,
+    "height": 1280,
+    "author": "Random username 083794703875938",
+    "license": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Peregrino_facendo_foto,_Catedral_de_Santiago_de_Compostela,_fachada_e_praza_do_Obradoiro.jpg",
+    "caption": {
+      "es": "Fachada de la catedral y Praza do Obradoiro",
+      "en": "The cathedral façade and the Praza do Obradoiro",
+      "gl": "Fachada da catedral e Praza do Obradoiro"
+    }
+  },
+  {
+    "key": "concha-1",
+    "memory": "la-concha-dorada",
+    "file": "concha-1.webp",
+    "width": 1280,
+    "height": 921,
+    "author": "Manfred Heyde",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "sourceUrl": "https://commons.wikimedia.org/wiki/File:Pecten_maximus_Pilgermuschel.jpg",
+    "caption": {
+      "es": "Concha de vieira (Pecten maximus)",
+      "en": "Scallop shell (Pecten maximus)",
+      "gl": "Cuncha de vieira (Pecten maximus)"
+    }
+  }
+]

@@ -17,16 +17,19 @@ export type UnlockCard = {
 
 function Confetti({ seed }: { seed: number }) {
   const pieces = useMemo(() => {
-    let s = seed;
-    const r = () => ((s = (s * 9301 + 49297) % 233280) / 233280);
+    // Deterministic pseudo-random values (pure: same seed → same burst).
+    const r = (i: number, k: number) => {
+      const x = Math.sin(seed * 12.9898 + i * 78.233 + k * 37.719) * 43758.5453;
+      return x - Math.floor(x);
+    };
     const colors = ["#FFCD00", "#002453", "#FFE066", "#4d6687", "#ffffff"];
     return Array.from({ length: 46 }, (_, i) => ({
-      dx: `${(r() - 0.5) * 760}px`,
-      dy: `${-120 + r() * 620}px`,
-      rot: `${(r() - 0.5) * 900}deg`,
+      dx: `${(r(i, 1) - 0.5) * 760}px`,
+      dy: `${-120 + r(i, 2) * 620}px`,
+      rot: `${(r(i, 3) - 0.5) * 900}deg`,
       color: colors[i % colors.length],
-      delay: `${r() * 180}ms`,
-      w: 6 + r() * 6,
+      delay: `${r(i, 4) * 180}ms`,
+      w: 6 + r(i, 5) * 6,
     }));
   }, [seed]);
   return (

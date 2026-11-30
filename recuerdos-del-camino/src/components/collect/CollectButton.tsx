@@ -4,7 +4,7 @@ import { useRouter } from "next/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { GeoError, formatDistance, useGeo, type Reading } from "@/components/geo/GeoProvider";
 import { Icon } from "@/components/Icon";
-import { UnlockOverlay, type UnlockCard } from "./UnlockOverlay";
+import { useUnlock } from "./UnlockProvider";
 
 export type CollectTarget = {
   slug: string;
@@ -21,8 +21,7 @@ type Phase =
   | { k: "idle" }
   | { k: "intro" }
   | { k: "working"; step: "locating" | "refining" | "checking" }
-  | { k: "error"; code: string; distanceM?: number; accuracyM?: number; count?: number }
-  | { k: "success"; card: UnlockCard; bonus: UnlockCard | null };
+  | { k: "error"; code: string; distanceM?: number; accuracyM?: number; count?: number };
 
 const INTRO_KEY = "rdc_geo_intro_seen";
 
@@ -40,6 +39,7 @@ export function CollectButton({ memory, size = "lg" }: { memory: CollectTarget; 
   const locale = useLocale();
   const router = useRouter();
   const { read, isDemoActive } = useGeo();
+  const unlock = useUnlock();
   const [phase, setPhase] = useState<Phase>({ k: "idle" });
   const dialogRef = useRef<HTMLDivElement>(null);
 
@@ -76,7 +76,8 @@ export function CollectButton({ memory, size = "lg" }: { memory: CollectTarget; 
         data = await post([first, second]);
       }
       if (data.status === "ok") {
-        setPhase({ k: "success", card: data.card, bonus: data.bonus });
+        setPhase({ k: "idle" });
+        unlock.show(data.card, data.bonus);
         router.refresh();
         return;
       }
@@ -189,7 +190,6 @@ export function CollectButton({ memory, size = "lg" }: { memory: CollectTarget; 
         </div>
       )}
 
-      {phase.k === "success" && <UnlockOverlay card={phase.card} bonus={phase.bonus} onClose={close} />}
     </>
   );
 }

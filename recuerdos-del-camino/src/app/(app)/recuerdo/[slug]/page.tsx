@@ -36,8 +36,11 @@ export default async function MemoryPage({ params }: Props) {
 
   const content = m.owned ? getMemoryContent(m.id, locale) : null;
   const preview = m.owned ? null : getMemoryPreview(m.id, locale);
+  const fmt = (ts: number) => format.dateTime(new Date(ts), { day: "2-digit", month: "2-digit", year: "numeric" });
   const dateLabel = m.collectedAt
-    ? t("memory.collectedOn", { place: m.placeName, date: format.dateTime(new Date(m.collectedAt), { day: "2-digit", month: "2-digit", year: "numeric" }) })
+    ? m.isBonus
+      ? t("memory.unlockedOn", { date: fmt(m.collectedAt) })
+      : t("memory.collectedOn", { place: m.placeName, date: fmt(m.collectedAt) })
     : "";
   const ownedLocation = memories.filter((x) => x.owned && !x.isBonus).length;
   const idx = memories.findIndex((x) => x.slug === slug);
@@ -108,7 +111,7 @@ export default async function MemoryPage({ params }: Props) {
               />
 
               {content.photos.length > 0 && (
-                <section aria-label={t("memory.photos")} className={`grid gap-4 ${content.photos.length > 1 ? "sm:grid-cols-2" : ""}`}>
+                <section aria-label={t("memory.photos")} className={`grid items-start gap-4 ${content.photos.length > 1 ? "sm:grid-cols-2" : ""}`}>
                   {content.photos.map((p) => (
                     <PhotoFigure key={p.id} photo={p} alt={p.caption || m.title} creditLabel={credit(p)} sourceLabel={t("memory.photoSource")} />
                   ))}
