@@ -1,0 +1,34 @@
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+
+# build
+/.next/
+/out/
+/build
+*.tsbuildinfo
+next-env.d.ts
+
+# runtime data (database, uploads, backups, logs) — never committed
+/data/
+/backups/
+/logs/
+
+# tests
+/coverage
+/test-results/
+/playwright-report/
+/blob-report/
+
+# env / secrets
+.env*
+!.env.example
+
+# misc
+.DS_Store
+*.pem
+npm-debug.log*
+
+# public link written by configurar-tailscale.command
+.public-url
