@@ -271,7 +271,7 @@
     "locationTitle": "A túa localización",
     "locationBody": "Só se pide cando premes «Recoller lembranza». Úsase nese instante para comprobar que estás no lugar e descártase. Non gardamos coordenadas nin percorridos, e nunca accedemos á túa localización en segundo plano.",
     "retentionTitle": "Canto tempo",
-    "retentionBody": "Durante o piloto e como máximo 12 meses desde a túa última actividade. Despois elimínanse.",
+    "retentionBody": "Durante o piloto e como máximo 12 meses desde a túa última actividade: pasado ese prazo, a túa conta e o teu historial elimínanse automaticamente. As copias de seguranza internas do piloto custódiaas o administrador e destrúense ao rematar o piloto.",
     "cookiesTitle": "Cookies",
     "cookiesBody": "Só unha cookie técnica para manter a túa sesión aberta e outra para lembrar o teu idioma. Sen cookies de terceiros, sen publicidade e sen analítica externa.",
     "rightsTitle": "Os teus dereitos",
@@ -460,7 +460,9 @@
       "save": "Gardar",
       "errorExists": "Ese usuario xa existe.",
       "errorUsername": "Usuario non válido: usa letras, números, puntos ou guións (3-32).",
-      "self": "(ti)"
+      "self": "(ti)",
+      "delete": "Borrar usuario e historial",
+      "deleteConfirm": "Borrar a {username} e todo o seu historial? Non se pode desfacer."
     },
     "texts": {
       "title": "Textos da web",

@@ -193,14 +193,16 @@ Registros: `logs/app.log`, `logs/app-error.log`, `logs/build.log` y `logs/backup
 - La ubicación **solo** se pide al pulsar «Recoger recuerdo»; nunca al abrir la web ni en segundo plano.
 - **No se guardan coordenadas** ni recorridos: solo usuario, recuerdo, fecha/hora y la calidad de la señal en tramos («buena»/«aceptable»). Las coordenadas se usan para validar y se descartan.
 - Sin cookies de terceros, sin analítica externa, sin publicidad. Solo una cookie de sesión y otra de idioma.
-- Conservación propuesta para el piloto: **12 meses** desde la última actividad.
+- Conservación: **12 meses** desde la última actividad. Cada noche, tras la copia de seguridad, se borran solas las cuentas de peregrino inactivas más de 12 meses (con su historial) y los registros de intentos antiguos; las cuentas de administrador nunca se borran solas. El plazo se cambia con `RETENTION_DAYS` en `.env.local`.
+- El administrador puede borrar a un peregrino y todo su historial si lo pide: Backoffice › Usuarios › «Borrar usuario e historial».
+- Las copias de seguridad guardan datos antiguos (no se borran nunca solas): destrúyelas al terminar el piloto.
 - Cada peregrino puede **borrar su cuenta e historial** desde Perfil.
 - Las páginas **Privacidad** y **Créditos** están en los tres idiomas (pie de página).
 
 ## 12. Para técnicos
 
 - **Stack:** Next.js 16 (App Router) + TypeScript + Tailwind CSS 4 · SQLite (`better-sqlite3`) + Drizzle ORM · `next-intl` (ES/EN/GL) · contraseñas con Argon2id · sesión en cookie `httpOnly` + `sameSite=lax` (+ `secure` en HTTPS) · PWA con service worker propio · mapa SVG ilustrado propio (sin servicios de mapas).
-- **Comandos:** `npm run dev` · `npm run build` · `npm start` · `npm test` (Vitest, motor geográfico y colecciones) · `npm run test:e2e` (Playwright: iPhone 14 y escritorio 1440 px; requiere `npm run build` antes) · `npm run seed` (solo añade lo que falte) · `npm run seed -- --reset` (vacía y recarga el catálogo, pide confirmación) · `npm run setup` · `npm run backup`.
-- **Variables (`.env.local`):** `ADMIN_USERNAME`, `ADMIN_INITIAL_PASSWORD`, `SESSION_SECRET`, `DEMO_MODE_ENABLED`, `DATABASE_PATH`, `PORT` y, opcional, `COOKIE_SECURE` (`auto` por defecto: cookie `secure` cuando la petición llega por HTTPS a través del túnel).
+- **Comandos:** `npm run dev` · `npm run build` · `npm start` · `npm test` (Vitest, motor geográfico y colecciones) · `npm run test:e2e` (Playwright: iPhone 14 y escritorio 1440 px; requiere `npm run build` antes) · `npm run seed` (solo añade lo que falte) · `npm run seed -- --reset` (vacía y recarga el catálogo, pide confirmación) · `npm run setup` · `npm run backup` · `npm run purge` (borrado por inactividad).
+- **Variables (`.env.local`):** `ADMIN_USERNAME`, `ADMIN_INITIAL_PASSWORD`, `SESSION_SECRET`, `DEMO_MODE_ENABLED`, `DATABASE_PATH`, `PORT` y, opcionales, `RETENTION_DAYS` (365 por defecto) y `COOKIE_SECURE` (`auto` por defecto: cookie `secure` cuando la petición llega por HTTPS a través del túnel).
 - **Estructura:** `src/lib/geo/engine.ts` (validación: Haversine, precisión y doble lectura, fechas, requisitos, repetición, límite de intentos, viaje imposible, puntos alternativos) · `src/lib/collection/progress.ts` (progreso, insignias, resumen) · `src/app/api/collect` (validación en servidor) · `src/app/admin` (backoffice) · `src/content` (contenidos y fotos del seed) · `scripts/` (seed, instalación, copias, generación de logo, iconos e ilustraciones) · `scripts/mac/` (LaunchAgents y utilidades).
 - **Contenidos:** redactados a partir de fuentes abiertas (Wikipedia en español, gallego e inglés, Wikidata y descripciones de Wikimedia Commons). Las fotos son de Wikimedia Commons con licencias CC0, CC BY o CC BY-SA, verificadas con la API (`extmetadata`); autoría y licencia se muestran bajo cada foto y en Créditos.

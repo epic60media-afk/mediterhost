@@ -271,7 +271,7 @@
     "locationTitle": "Your location",
     "locationBody": "It is only requested when you tap “Collect keepsake”. It is used at that instant to check you are at the place, and then discarded. We don't store coordinates or routes, and we never access your location in the background.",
     "retentionTitle": "How long",
-    "retentionBody": "For the duration of the pilot and at most 12 months after your last activity. After that it is deleted.",
+    "retentionBody": "For the duration of the pilot and at most 12 months after your last activity: after that, your account and history are deleted automatically. The pilot’s internal backups are kept by the administrator and destroyed when the pilot ends.",
     "cookiesTitle": "Cookies",
     "cookiesBody": "Only one technical cookie to keep you logged in and another to remember your language. No third-party cookies, no advertising and no external analytics.",
     "rightsTitle": "Your rights",
@@ -460,7 +460,9 @@
       "save": "Save",
       "errorExists": "That user already exists.",
       "errorUsername": "Invalid username: use letters, numbers, dots or hyphens (3-32).",
-      "self": "(you)"
+      "self": "(you)",
+      "delete": "Delete user and history",
+      "deleteConfirm": "Delete {username} and all their history? This cannot be undone."
     },
     "texts": {
       "title": "Site texts",

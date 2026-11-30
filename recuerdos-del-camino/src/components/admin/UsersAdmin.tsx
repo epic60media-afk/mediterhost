@@ -1,7 +1,7 @@
 "use client";
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
-import { createUserAction, resetPasswordAction, setUserActiveAction, unlockUserAction, updateUserAction, type AdminState } from "@/lib/actions/admin";
+import { createUserAction, deleteUserAction, resetPasswordAction, setUserActiveAction, unlockUserAction, updateUserAction, type AdminState } from "@/lib/actions/admin";
 import { locales, localeNames } from "@/i18n/config";
 import { Icon } from "@/components/Icon";
 
@@ -105,6 +105,19 @@ export function UserRow({ u }: { u: AdminUserRow }) {
             <input type="hidden" name="id" value={u.id} />
             <input type="hidden" name="active" value={u.active ? "0" : "1"} />
             <button className="rounded-full border border-navy-100 px-3.5 py-2 text-sm font-bold">{u.active ? t("deactivate") : t("activate")}</button>
+          </form>
+        )}
+        {!u.self && u.role !== "admin" && (
+          <form
+            action={deleteUserAction}
+            onSubmit={(e) => {
+              if (!window.confirm(t("deleteConfirm", { username: u.username }))) e.preventDefault();
+            }}
+          >
+            <input type="hidden" name="id" value={u.id} />
+            <button className="inline-flex items-center gap-1.5 rounded-full border border-danger/40 px-3.5 py-2 text-sm font-bold text-danger" data-testid={`delete-user-${u.username}`}>
+              <Icon name="trash" size={15} /> {t("delete")}
+            </button>
           </form>
         )}
         {u.locked && (

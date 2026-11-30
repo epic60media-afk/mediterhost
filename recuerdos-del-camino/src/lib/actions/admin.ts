@@ -7,6 +7,7 @@ import { requireAdmin, destroyAllSessionsOf } from "@/lib/auth/session";
 import { generatePassword, hashPassword } from "@/lib/auth/password";
 import { normalizeUsername } from "@/lib/auth/login";
 import { saveOptimizedImage } from "@/lib/admin/uploads";
+import { deleteUserAndHistory } from "@/lib/privacy/retention";
 import { setSetting, setSiteText, SETTING_KEYS, SITE_TEXT_KEYS, type SettingKey, type SiteTextKey } from "@/lib/data/settings";
 import { locales, type Locale } from "@/i18n/config";
 import type { Category, ExtraType, QuizQuestion, Rarity } from "@/db/schema";
@@ -372,6 +373,17 @@ export async function setUserActiveAction(fd: FormData) {
   const active = str(fd, "active") === "1";
   getDb().update(schema.users).set({ active }).where(eq(schema.users.id, id)).run();
   if (!active) destroyAllSessionsOf(id);
+  revalidatePath("/admin/usuarios");
+}
+
+/** Right to erasure on request: deletes a pilgrim and all their history. */
+export async function deleteUserAction(fd: FormData) {
+  const me = await requireAdmin();
+  const id = Number(fd.get("id"));
+  if (!id || id === me.id) return;
+  const u = getDb().select().from(schema.users).where(eq(schema.users.id, id)).get();
+  if (!u || u.role === "admin") return;
+  deleteUserAndHistory(id);
   revalidatePath("/admin/usuarios");
 }
 

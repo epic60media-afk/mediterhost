@@ -4,7 +4,8 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { eq } from "drizzle-orm";
 import { getDb, schema } from "@/db";
-import { destroyAllSessionsOf, destroySession, isSecureRequest, requireUser } from "@/lib/auth/session";
+import { destroySession, isSecureRequest, requireUser } from "@/lib/auth/session";
+import { deleteUserAndHistory } from "@/lib/privacy/retention";
 import { hashPassword, PASSWORD_MIN_LENGTH, verifyPassword } from "@/lib/auth/password";
 import { isLocale, LOCALE_COOKIE } from "@/i18n/config";
 
@@ -53,13 +54,7 @@ export async function deleteAccountAction(_prev: FormState, fd: FormData): Promi
   if (user.role === "admin") return { error: "admin" };
   const word = String(fd.get("confirm") ?? "").trim().toUpperCase();
   if (!["BORRAR", "DELETE"].includes(word)) return { error: "confirm" };
-  const db = getDb();
-  db.transaction(() => {
-    db.delete(schema.userMemories).where(eq(schema.userMemories.userId, user.id)).run();
-    db.delete(schema.collectAttempts).where(eq(schema.collectAttempts.userId, user.id)).run();
-    destroyAllSessionsOf(user.id);
-    db.delete(schema.users).where(eq(schema.users.id, user.id)).run();
-  });
+  deleteUserAndHistory(user.id);
   await destroySession();
   redirect("/login");
 }

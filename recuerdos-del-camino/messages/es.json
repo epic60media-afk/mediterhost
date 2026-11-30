@@ -271,7 +271,7 @@
     "locationTitle": "Tu ubicación",
     "locationBody": "Solo se pide cuando pulsas «Recoger recuerdo». Se usa en ese instante para comprobar que estás en el lugar y se descarta. No guardamos coordenadas ni recorridos, y nunca accedemos a tu ubicación en segundo plano.",
     "retentionTitle": "Cuánto tiempo",
-    "retentionBody": "Durante el piloto y como máximo 12 meses desde tu última actividad. Después se eliminan.",
+    "retentionBody": "Durante el piloto y como máximo 12 meses desde tu última actividad: pasado ese plazo, tu cuenta y tu historial se eliminan automáticamente. Las copias de seguridad internas del piloto las custodia el administrador y se destruyen al terminar el piloto.",
     "cookiesTitle": "Cookies",
     "cookiesBody": "Solo una cookie técnica para mantener tu sesión abierta y otra para recordar tu idioma. Sin cookies de terceros, sin publicidad y sin analítica externa.",
     "rightsTitle": "Tus derechos",
@@ -460,7 +460,9 @@
       "save": "Guardar",
       "errorExists": "Ese usuario ya existe.",
       "errorUsername": "Usuario no válido: usa letras, números, puntos o guiones (3-32).",
-      "self": "(tú)"
+      "self": "(tú)",
+      "delete": "Borrar usuario e historial",
+      "deleteConfirm": "¿Borrar a {username} y todo su historial? No se puede deshacer."
     },
     "texts": {
       "title": "Textos de la web",

@@ -180,3 +180,16 @@ test("bloqueo tras 5 intentos fallidos", async ({ page }) => {
   db.prepare("update users set locked_until = null, failed_attempts = 0 where username = 'e2e-nodemo'").run();
   db.close();
 });
+
+test("backoffice: crear un usuario y borrarlo con su historial", async ({ page }, info) => {
+  await login(page, `e2e-${info.project.name}`);
+  const username = `tmp-${info.project.name}`;
+  await page.goto("/admin/usuarios");
+  await page.getByTestId("new-username").fill(username);
+  await page.getByTestId("create-user").click();
+  await expect(page.getByTestId("password-value")).toHaveText(/^[A-Za-z0-9-]{19}$/);
+  await expect(page.getByTestId(`user-${username}`)).toBeVisible();
+  page.once("dialog", (d) => d.accept());
+  await page.getByTestId(`delete-user-${username}`).click();
+  await expect(page.getByTestId(`user-${username}`)).toHaveCount(0);
+});
