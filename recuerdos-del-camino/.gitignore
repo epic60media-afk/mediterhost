@@ -29,3 +29,6 @@ next-env.d.ts
 .DS_Store
 *.pem
 npm-debug.log*
+
+# public link written by configurar-tailscale.command
+.public-url

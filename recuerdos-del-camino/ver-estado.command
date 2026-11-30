@@ -13,8 +13,8 @@ TS="$(tailscale_cli)"
 if [ -n "$TS" ]; then
   if "$TS" status >/dev/null 2>&1; then
     ok "Tailscale conectado"
-    URL="$("$TS" funnel status 2>/dev/null | grep -o 'https://[^ ]*' | head -1)"
-    [ -n "$URL" ] && ok "Enlace público: $URL" || warn "Funnel no activo: ejecuta configurar-tailscale.command"
+    URL="$(cat .public-url 2>/dev/null)"
+    if [ -n "$URL" ] && "$TS" funnel status 2>/dev/null | grep -q "127.0.0.1:$PORT"; then ok "Enlace público: $URL"; else warn "Funnel no activo para esta web: ejecuta configurar-tailscale.command"; fi
   else
     warn "Tailscale instalado pero sin sesión: abre la app Tailscale e inicia sesión"
   fi

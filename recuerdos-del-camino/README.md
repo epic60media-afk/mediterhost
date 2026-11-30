@@ -56,9 +56,9 @@ El instalador, paso a paso:
 
 1. Comprueba macOS, el chip, las herramientas de Xcode, Homebrew y Node.js (instala Node 22 si falta).
    - Si falta **Homebrew**, te dirá la línea exacta que debes pegar tú (pide tu contraseña porque instala software en el sistema).
-2. **Copia** (no mueve) el proyecto a `~/claude/recuerdos-del-camino/`. Todo vive ahí.
+2. **Copia** (no mueve) el proyecto a su carpeta propia `~/SD-box/recuerdos-del-camino/`, independiente de tus otros proyectos. Si el código ya está dentro de una carpeta `SD-box`, se instala ahí mismo.
 3. Instala las dependencias, crea la base de datos, carga los 14 recuerdos y crea los usuarios.
-4. **Te muestra UNA SOLA VEZ las contraseñas** del administrador y de dos usuarios de prueba (`presentador`, con modo demo, y `peregrino`, sin modo demo). **Cópialas en un lugar seguro.** La del administrador también queda guardada en `~/claude/recuerdos-del-camino/.env.local`.
+4. **Te muestra UNA SOLA VEZ las contraseñas** del administrador y de dos usuarios de prueba (`presentador`, con modo demo, y `peregrino`, sin modo demo). **Cópialas en un lugar seguro.** La del administrador también queda guardada en `~/SD-box/recuerdos-del-camino/.env.local`.
 5. Compila la web y la deja arrancando sola cada vez que inicias sesión en el Mac (y se reinicia sola si falla).
 6. Programa una copia de seguridad diaria (03:30).
 7. Instala la app gratuita de **Tailscale** para el enlace público.
@@ -71,17 +71,14 @@ El instalador, paso a paso:
 El HTTPS es obligatorio para que el móvil permita usar el GPS. Tailscale Funnel te da un enlace fijo y gratuito del tipo `https://nombre-del-mac.algo.ts.net`.
 
 1. Abre la app **Tailscale** (icono en la barra de menús, arriba a la derecha) y pulsa **Log in**. Crea una cuenta gratuita si no tienes.
-2. Haz doble clic en **`configurar-tailscale.command`** (en `~/claude/recuerdos-del-camino/`).
+2. Haz doble clic en **`configurar-tailscale.command`** (en `~/SD-box/recuerdos-del-camino/`).
 3. La primera vez, Tailscale mostrará un enlace para **habilitar HTTPS y Funnel** en tu cuenta: ábrelo, pulsa **Enable** y vuelve a la ventana.
 4. Al terminar verás tu enlace: **`https://….ts.net`**. Es fijo y sobrevive a reinicios.
 5. **Pruébalo en el móvil con datos móviles (sin Wi-Fi).** Debe aparecer la pantalla de acceso.
 
-Si en vez del script prefieres hacerlo a mano en Terminal:
+**Independiente de tus otros proyectos:** la web usa su propio puerto (3000, o uno libre entre 3101 y 3199 si otro proyecto ya usa el 3000; queda anotado en `.env.local`). Al publicarla, el script no toca lo que otros proyectos tengan ya en Tailscale: si el enlace principal está ocupado, usa el puerto público 8443 (o el 10000) y el enlace queda como `https://….ts.net:8443`. El enlace queda guardado en el archivo `.public-url` y lo muestra `ver-estado.command`.
 
-```bash
-/Applications/Tailscale.app/Contents/MacOS/Tailscale funnel --bg 3000
-/Applications/Tailscale.app/Contents/MacOS/Tailscale funnel status   # muestra el enlace
-```
+**Para pasárselo a alguien:** crea un usuario para esa persona (apartado 5) y envíale el enlace con su usuario y contraseña. Lo abre en cualquier navegador, de Windows, Mac o móvil, sin instalar nada. El enlace funciona mientras el Mac mini esté encendido.
 
 ## 3. Que el Mac no se duerma
 
@@ -139,7 +136,7 @@ En el panel tienes:
 | 4:20 | Errores amables: ubicación **Fuera del Camino** › «Estás a 25 km de Sarria». Cambia el idioma a **GL** y **EN**. |
 | 4:45 | Backoffice (⚙️): cambiar el radio de un hito y desactivarlo; métricas y exportación CSV. Al acabar, **Reiniciar demo**. |
 
-**Para producción:** edita `~/claude/recuerdos-del-camino/.env.local`, cambia `DEMO_MODE_ENABLED=true` por `DEMO_MODE_ENABLED=false` y ejecuta **`actualizar.command`**. El modo demo desaparece por completo (y las recogidas demo dejan de mostrarse).
+**Para producción:** edita `~/SD-box/recuerdos-del-camino/.env.local`, cambia `DEMO_MODE_ENABLED=true` por `DEMO_MODE_ENABLED=false` y ejecuta **`actualizar.command`**. El modo demo desaparece por completo (y las recogidas demo dejan de mostrarse).
 
 ## 7. Editar un hito o recuerdo
 
@@ -157,7 +154,7 @@ Cada bloque tiene su botón **Guardar cambios**. **Textos de la web** cambia la 
 
 ## 8. Arrancar, parar, ver estado y actualizar
 
-Todo en `~/claude/recuerdos-del-camino/` (doble clic):
+Todo en `~/SD-box/recuerdos-del-camino/` (doble clic):
 
 | Script | Para qué |
 |---|---|
@@ -175,7 +172,7 @@ Registros: `logs/app.log`, `logs/app-error.log`, `logs/build.log` y `logs/backup
 
 ## 9. Copias de seguridad
 
-- Cada día a las **03:30** se copia la base de datos y las imágenes subidas a `~/claude/recuerdos-del-camino/backups/AAAA-MM-DD/` (también antes de cada `actualizar.command`).
+- Cada día a las **03:30** se copia la base de datos y las imágenes subidas a `~/SD-box/recuerdos-del-camino/backups/AAAA-MM-DD/` (también antes de cada `actualizar.command`).
 - **Nunca se borran copias antiguas.** Tamaño orientativo: la base de datos ocupa ~0,3 MB con el catálogo y crece unos pocos KB por cada usuario activo; cada copia diaria del piloto ocupará **menos de 1 MB** más las fotos que subas (≤ 200 KB cada una). Un año de copias diarias rondará los **100-400 MB**. `ver-estado.command` te muestra el total.
 - **Restaurar:** ejecuta `parar.command`, copia `backups/AAAA-MM-DD/recuerdos.db` sobre `data/recuerdos.db` (y la carpeta `uploads` sobre `data/uploads`) y ejecuta `arrancar.command`.
 

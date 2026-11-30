@@ -45,8 +45,12 @@ node_ok || { fail "Node.js no está disponible"; pause_end; exit 1; }
 ok "Node.js $(node -v)"
 command -v git >/dev/null 2>&1 && ok "Git $(git --version | awk '{print $3}')"
 
-# 2) Copiar el proyecto a ~/claude/recuerdos-del-camino ---------------------------
+# 2) Carpeta propia del proyecto (SD-box) -------------------------------------------
 bold "2. Carpeta del proyecto"
+# Si el código ya está dentro de una carpeta «SD box»/«SD-box», se instala ahí mismo.
+case "$SRC_DIR" in
+  */SD-box/*|*/"SD box"/*|*/SDbox/*) [ -z "$RDC_TARGET_DIR" ] && TARGET_DIR="$SRC_DIR" ;;
+esac
 mkdir -p "$TARGET_DIR"
 if [ "$SRC_DIR" != "$TARGET_DIR" ]; then
   # Se DUPLICA (no se mueve ni se borra nada). Los datos, copias y claves del destino no se tocan.
@@ -75,6 +79,18 @@ ok "Dependencias instaladas"
 bold "4. Base de datos, contenidos y usuarios"
 npm run --silent setup || { fail "Falló la preparación de la base de datos"; pause_end; exit 1; }
 
+# Puerto propio: si el elegido lo usa otro proyecto, se busca uno libre y se guarda en .env.local
+read_port .env.local
+if port_taken_by_other "$PORT"; then
+  for p in $(seq 3101 3199); do
+    if ! port_taken_by_other "$p"; then PORT="$p"; break; fi
+  done
+  set_env PORT "$PORT"
+  ok "El puerto habitual lo usa otro proyecto: esta web usará el puerto $PORT"
+else
+  ok "Puerto de la web: $PORT"
+fi
+
 bold "5. Compilando la web (versión de producción)"
 npm run --silent build > logs/build.log 2>&1 || { fail "Falló la compilación. Detalles en logs/build.log"; pause_end; exit 1; }
 ok "Compilación correcta"
@@ -82,7 +98,7 @@ ok "Compilación correcta"
 # 4) Servicios de arranque (launchd) -------------------------------------------------
 bold "6. Arranque automático"
 mkdir -p "$LAUNCH_DIR"
-sed "s#__DIR__#$TARGET_DIR#g" scripts/mac/app.plist.template > "$APP_PLIST"
+sed -e "s#__DIR__#$TARGET_DIR#g" -e "s#__PORT__#$PORT#g" scripts/mac/app.plist.template > "$APP_PLIST"
 sed "s#__DIR__#$TARGET_DIR#g" scripts/mac/backup.plist.template > "$BACKUP_PLIST"
 plutil -lint "$APP_PLIST" >/dev/null && plutil -lint "$BACKUP_PLIST" >/dev/null || { fail "Plantillas de arranque no válidas"; pause_end; exit 1; }
 load_agent "$APP_PLIST" "$APP_LABEL"
@@ -99,7 +115,7 @@ if [ -z "$(tailscale_cli)" ]; then
   brew install --cask tailscale || warn "No se pudo instalar Tailscale automáticamente: descárgala gratis desde la web oficial de Tailscale."
 fi
 if [ -n "$(tailscale_cli)" ]; then
-  ok "Tailscale instalado. Siguiente paso: abre la app Tailscale, inicia sesión y ejecuta «configurar-tailscale.command»."
+  ok "Tailscale instalado. Siguiente paso: abre la app Tailscale, inicia sesión y ejecuta «configurar-tailscale.command» (en $TARGET_DIR)."
 fi
 
 # 6) Que el Mac no se duerma ------------------------------------------------------------
